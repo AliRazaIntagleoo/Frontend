@@ -18,6 +18,8 @@ const palette = {
     background: {
         default: '#0f172a', // Slate 900
         paper: '#1e293b',   // Slate 800
+        // default: 'white', // Slate 900
+        // paper: '#f8f9fa',
     },
     text: {
         primary: '#f8fafc',

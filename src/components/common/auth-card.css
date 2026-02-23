@@ -1,0 +1,83 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background: linear-gradient(180deg, #f6f8fb 0%, #ffffff 100%); */
+    padding: 24px;
+    perspective: 1400px;
+}
+
+.auth-card {
+    width: 900px;
+    max-width: 95%;
+    height: 520px;
+    display: flex;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    transition: transform 700ms cubic-bezier(.2, .9, .3, 1), box-shadow 300ms;
+    background: #fff;
+    transform-style: preserve-3d;
+}
+
+.auth-card.signup {
+    flex-direction: row-reverse;
+}
+
+/* animation when toggling between login/signup */
+.auth-card.flipping {
+    animation: authFlip 700ms cubic-bezier(.2, .9, .3, 1) forwards;
+}
+
+/* make sure children don't show reversed/backface during 3D flip */
+.auth-card .panel {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+@keyframes authFlip {
+    0% {
+        transform: rotateY(0deg);
+    }
+    50% {
+        transform: rotateY(90deg);
+    }
+    100% {
+        transform: rotateY(180deg);
+    }
+}
+
+.auth-card .panel {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+}
+
+.panel-text {
+    background: linear-gradient(135deg, #5866ff 0%, #00c6ff 100%);
+    color: white;
+}
+
+.panel-text .inner {
+    max-width: 320px;
+    text-align: left;
+}
+
+.panel-form {
+    background: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .auth-card {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .auth-card .panel {
+        padding: 28px;
+    }
+}
